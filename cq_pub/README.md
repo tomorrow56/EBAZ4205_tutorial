@@ -81,6 +81,17 @@ cq_pub/
 │           ├── hello/
 │           ├── hello.sh
 │           └── led.sh
+├── 06_amd_ross/                    # Projects generated with AMD Ross
+│   ├── 00_ebaz4205_axi_gpio_led/   # AXI GPIO 3-bit LED blink
+│   │   ├── ebaz4205_axi_gpio_led_3bit.xpr.zip
+│   │   ├── ebaz4205_axi_gpio_led_3bit.xsa
+│   │   ├── vitis_export_archive_ebaz4205_axi_gpio_led_3bit.ide.zip
+│   │   └── task_all.md
+│   └── 01_ebaz4205_photo_frame/    # Bare-metal photo frame system
+│       ├── vivado_photo_frame.xpr.zip
+│       ├── photo_frame.xsa
+│       ├── vitis_export_archive_baremetal_photo_frame.ide.zip
+│       └── task_all.md
 ├── ebaz4205_merged.xdc             # Merged constraint file
 └── ebaz4205_pin_assign.csv         # Pin assignment CSV
 ```
@@ -176,6 +187,40 @@ command notes, reference links, and example shell scripts / applications.
     - `hello/` — Hello World sample application
     - `fpga_load.sh` — FPGA bitstream loader script
     - `led.sh` / `button.sh` / `hello.sh` — GPIO and UART test scripts
+
+### 06_amd_ross — AMD Ross Projects
+
+Projects generated with the AMD Ross agentic AI assistant. Each
+subfolder contains the Vivado project archive (`.xpr.zip`), the
+exported hardware (`.xsa`), the Vitis Classic workspace archive
+(`.ide.zip`), and the task log (`task_all.md`).
+
+#### 00_ebaz4205_axi_gpio_led
+
+AXI GPIO LED blink project. The Zynq PS drives the lower 3 bits of an
+AXI GPIO port connected to three LEDs on the adapter board, counting up
+at 1 Hz.
+
+- `ebaz4205_axi_gpio_led_3bit.xpr.zip` — Vivado project archive
+- `ebaz4205_axi_gpio_led_3bit.xsa` — Exported hardware hand-off
+- `vitis_export_archive_ebaz4205_axi_gpio_led_3bit.ide.zip` — Vitis
+  Classic workspace archive (platform + application)
+- `task_all.md` — Generation task log
+
+#### 01_ebaz4205_photo_frame
+
+Bare-metal photo frame system (no PetaLinux / RTOS). The PS reads JPEG
+photos from the SD card FAT partition, decodes them, fits them into
+1280x720 with black borders, and places the RGB565 image in DDR. The PL
+reads DDR and continuously outputs 720p HDMI while also scaling the
+image to 240x135, adding black bars to make 240x240, and sending it to
+the SPI LCD.
+
+- `vivado_photo_frame.xpr.zip` — Vivado project archive
+- `photo_frame.xsa` — Exported hardware hand-off
+- `vitis_export_archive_baremetal_photo_frame.ide.zip` — Vitis Classic
+  workspace archive (platform + standalone application)
+- `task_all.md` — Generation task log
 
 ## Common Files
 

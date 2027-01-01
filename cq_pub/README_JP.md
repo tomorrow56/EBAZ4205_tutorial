@@ -80,6 +80,17 @@ cq_pub/
 │           ├── hello/
 │           ├── hello.sh
 │           └── led.sh
+├── 06_amd_ross/                    # AMD Rossで生成したプロジェクト
+│   ├── 00_ebaz4205_axi_gpio_led/   # AXI GPIO 3ビットLED点滅
+│   │   ├── ebaz4205_axi_gpio_led_3bit.xpr.zip
+│   │   ├── ebaz4205_axi_gpio_led_3bit.xsa
+│   │   ├── vitis_export_archive_ebaz4205_axi_gpio_led_3bit.ide.zip
+│   │   └── task_all.md
+│   └── 01_ebaz4205_photo_frame/    # ベアメタル写真表示システム
+│       ├── vivado_photo_frame.xpr.zip
+│       ├── photo_frame.xsa
+│       ├── vitis_export_archive_baremetal_photo_frame.ide.zip
+│       └── task_all.md
 ├── ebaz4205_merged.xdc             # 統合制約ファイル
 └── ebaz4205_pin_assign.csv         # ピンアサインCSV
 ```
@@ -176,6 +187,42 @@ Vivadoハードウェア設計、カスタムBSP、ビルド・パッケージ�
     - `fpga_load.sh` — FPGAビットストリーム書き込みスクリプト
     - `led.sh` / `button.sh` / `hello.sh` — GPIOおよびUARTテスト
       スクリプト
+
+### 06_amd_ross — AMD Rossプロジェクト
+
+AMD Ross（AMD製エージェントAIアシスタント）で生成したプロジェクト
+です。各サブフォルダには、Vivadoプロジェクトアーカイブ（`.xpr.zip`）、
+エクスポートされたハードウェア（`.xsa`）、Vitis Classicワークス
+ペースアーカイブ（`.ide.zip`）、およびタスクログ（`task_all.md`）
+が含まれています。
+
+#### 00_ebaz4205_axi_gpio_led
+
+AXI GPIOによるLED点滅プロジェクトです。Zynq PSがアダプターボード上の
+3個のLEDに接続されたAXI GPIOポートの下位3ビットを、1秒周期で
+カウントアップします。
+
+- `ebaz4205_axi_gpio_led_3bit.xpr.zip` — Vivadoプロジェクトアーカイブ
+- `ebaz4205_axi_gpio_led_3bit.xsa` — エクスポートされたハードウェア
+  ハンドオフ
+- `vitis_export_archive_ebaz4205_axi_gpio_led_3bit.ide.zip` — Vitis
+  Classicワークスペースアーカイブ（Platform + Application）
+- `task_all.md` — 生成タスクのログ
+
+#### 01_ebaz4205_photo_frame
+
+PetaLinux/RTOSを使用しないベアメタルの写真表示システムです。
+PSがSDカードのFAT領域からJPEG写真を読み込んでデコードし、縦横比を
+維持して1280×720に収め（余白は黒）、RGB565画像をDDRへ配置します。
+PLはDDRから画像を読み出して720pのHDMIへ連続表示し、同時に画像を
+240×135へ縮小して上下の黒帯を加えた240×240画像をSPI LCDへ送ります。
+
+- `vivado_photo_frame.xpr.zip` — Vivadoプロジェクトアーカイブ
+- `photo_frame.xsa` — エクスポートされたハードウェアハンドオフ
+- `vitis_export_archive_baremetal_photo_frame.ide.zip` — Vitis
+  Classicワークスペースアーカイブ（Platform + Standalone
+  アプリケーション）
+- `task_all.md` — 生成タスクのログ
 
 ## 共通ファイル
 

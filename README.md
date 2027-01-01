@@ -50,6 +50,9 @@ EBAZ4205_tutorial/
 │   │   ├── commands.md
 │   │   ├── link.md
 │   │   └── files/
+│   ├── 06_amd_ross/               # Projects generated with AMD Ross
+│   │   ├── 00_ebaz4205_axi_gpio_led/  # AXI GPIO 3-bit LED blink
+│   │   └── 01_ebaz4205_photo_frame/   # Bare-metal photo frame system
 │   ├── ebaz4205_merged.xdc        # Merged constraint file (XDC)
 │   └── ebaz4205_pin_assign.csv    # Pin assignment CSV
 └── LICENSE
@@ -120,6 +123,9 @@ This folder contains project files and archives for CQ publication articles.
   - `PL_HDMI/` — PL-based HDMI output
   - `hdmi_axi/` — AXI4-Lite controlled HDMI project
 - `05_petalinux/` — PetaLinux project files
+- `06_amd_ross/` — Projects generated with the AMD Ross agentic AI assistant
+  - `00_ebaz4205_axi_gpio_led/` — AXI GPIO 3-bit LED blink (Vivado + Vitis Classic)
+  - `01_ebaz4205_photo_frame/` — Bare-metal photo frame (SD JPEG → HDMI 720p / 240x240 LCD)
 
 ## Development Environment
 

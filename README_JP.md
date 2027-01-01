@@ -49,6 +49,9 @@ EBAZ4205_tutorial/
 │   │   ├── commands.md
 │   │   ├── link.md
 │   │   └── files/
+│   ├── 06_amd_ross/               # AMD Rossで生成したプロジェクト
+│   │   ├── 00_ebaz4205_axi_gpio_led/  # AXI GPIO 3ビットLED点滅
+│   │   └── 01_ebaz4205_photo_frame/   # ベアメタル写真表示システム
 │   ├── ebaz4205_merged.xdc        # 統合制約ファイル（XDC）
 │   └── ebaz4205_pin_assign.csv    # ピンアサインCSV
 └── LICENSE
@@ -119,6 +122,9 @@ CQ出版向け記事のプロジェクトファイルやアーカイブを格納
   - `PL_HDMI/` — PLベースのHDMI出力
   - `hdmi_axi/` — AXI4-Lite制御のHDMIプロジェクト
 - `05_petalinux/` — PetaLinuxプロジェクトファイル
+- `06_amd_ross/` — AMD Ross（AMD製エージェントAIアシスタント）で生成したプロジェクト
+  - `00_ebaz4205_axi_gpio_led/` — AXI GPIOによる3ビットLED点滅（Vivado + Vitis Classic）
+  - `01_ebaz4205_photo_frame/` — ベアメタル写真表示システム（SD内JPEG → HDMI 720p / 240×240 LCD）
 
 ## 開発環境
 
