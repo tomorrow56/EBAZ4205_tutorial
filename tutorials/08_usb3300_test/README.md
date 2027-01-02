@@ -83,4 +83,6 @@ bootgen -arch zynq -image boot.bif -o BOOT.BIN -w on
 
 For JTAG, program [ulpi.bit](ulpi.bit), run `ps7_init` and `ps7_post_config` from [ps7_init.tcl](ps7_init.tcl), then download and run [msc.elf](msc.elf) on Cortex-A9 #0. Use [ulpi.ltx](ulpi.ltx) from the same build for ILA.
 
-The [RTL](rtl/) and [application](src/) include modified UltraEmbedded code. See the [upstream revisions](UPSTREAM) and [GPLv3](LICENSE).
+## License
+
+The [repository MIT license](../../LICENSE) covers original documentation and build scripts. Seven UltraEmbedded RTL files and three C source or header files, including their modifications, are GPL-covered. See the [file-by-file license scope](LICENSING.md) and [GPLv3 text](LICENSE) for the integrated host design and application.

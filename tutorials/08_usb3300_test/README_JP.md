@@ -83,4 +83,6 @@ bootgen -arch zynq -image boot.bif -o BOOT.BIN -w on
 
 JTAGでは [ulpi.bit](ulpi.bit) を書き込み、[ps7_init.tcl](ps7_init.tcl) の `ps7_init`、`ps7_post_config` を実行し、Cortex-A9 #0に [msc.elf](msc.elf) をロードして実行します。ILAには同一ビルドの [ulpi.ltx](ulpi.ltx) を使用します。
 
-[RTL](rtl/) と [アプリ](src/) にはUltraEmbeddedの改変コードを含みます。[上流リビジョン](UPSTREAM) と [GPLv3](LICENSE) を参照してください。
+## ライセンス
+
+独自の説明文やビルドスクリプトには[リポジトリのMITライセンス](../../LICENSE)が適用されます。UltraEmbedded由来のRTL 7本とC側3本、およびその改変部分はGPL対象です。統合したホスト設計とアプリの配布条件は[ファイル別の一覧](LICENSING.md)と[GPLv3本文](LICENSE)を参照してください。

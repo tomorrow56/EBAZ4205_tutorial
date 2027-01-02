@@ -162,9 +162,9 @@ CQ出版向け記事のプロジェクトファイルやアーカイブを格納
 
 ## ライセンス
 
-MIT License
+[MIT License](LICENSE)
 
-USB3300プロジェクトの改変コードについては[08_usb3300_test/LICENSE](tutorials/08_usb3300_test/LICENSE) を参照してください。
+別途ライセンスが指定された部分には、それぞれの条件が適用されます。USB3300の[GPL対象ファイルと再配布条件](tutorials/08_usb3300_test/LICENSING.md)を参照してください。
 
 Copyright (c) 2025 tomorrow56 A.K.A. ThousanDIY
 

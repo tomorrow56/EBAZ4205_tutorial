@@ -163,9 +163,9 @@ The following materials are included in the `documents/` folder:
 
 ## License
 
-MIT License
+[MIT License](LICENSE)
 
-For modified code in the USB3300 project, see [08_usb3300_test/LICENSE](tutorials/08_usb3300_test/LICENSE).
+Separately licensed components retain their own terms. See the [USB3300 GPL file list and redistribution terms](tutorials/08_usb3300_test/LICENSING.md).
 
 Copyright (c) 2025 tomorrow56 A.K.A. ThousanDIY
 
