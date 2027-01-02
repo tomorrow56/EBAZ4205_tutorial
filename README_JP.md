@@ -34,6 +34,7 @@ EBAZ4205_tutorial/
 │   ├── 05_Zynq7000/               # Zynq PS+PL統合プロジェクト
 │   ├── 06_hdmi_test/              # AXI4-Lite制御のHDMIパターンジェネレータ
 │   ├── 07_lcd_spi/                # PS制御ST7789 SPI LCD（生SPI / LVGL v9）
+│   ├── 08_usb3300_test/           # USB3300 High Speed USBホスト
 │   ├── ebaz4205_merged.xdc        # 統合制約ファイル（XDC）
 │   └── ebaz4205_pin_assign.csv    # ピンアサインCSV
 ├── cq_pub/                       # CQ出版向け資材
@@ -111,6 +112,10 @@ EBAZ4205のPSからST7789 SPI LCD（240×240 px）を駆動するプロジェク
 - `lcd_spi_ps`：生SPIドライバ（カラーバー/全画面塗りつぶしデモ）
 - `lcd_lvgl`：LVGL v9 GUIデモ
 
+### [08_usb3300_test](tutorials/08_usb3300_test/README_JP.md)
+
+SDカードから起動し、PLのUSBホストとCortex-A9のStandaloneアプリでUSBメモリのファイル一覧をUARTに表示します。
+
 ## CQ出版向け資材
 
 CQ出版向け記事のプロジェクトファイルやアーカイブを格納しています。
@@ -158,6 +163,8 @@ CQ出版向け記事のプロジェクトファイルやアーカイブを格納
 ## ライセンス
 
 MIT License
+
+USB3300プロジェクトの改変コードについては[08_usb3300_test/LICENSE](tutorials/08_usb3300_test/LICENSE) を参照してください。
 
 Copyright (c) 2025 tomorrow56 A.K.A. ThousanDIY
 

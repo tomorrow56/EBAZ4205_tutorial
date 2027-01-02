@@ -1,0 +1,6 @@
+trial,device,bulk_mps,directories,files,fatfs_result
+1,FFFF:5678,512,11,5,0
+2,FFFF:5678,512,11,5,0
+3,FFFF:5678,512,11,5,0
+4,FFFF:5678,512,11,5,0
+5,FFFF:5678,512,11,5,0

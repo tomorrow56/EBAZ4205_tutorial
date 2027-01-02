@@ -1,0 +1,55 @@
+# 08 USB3300 High Speed USB host
+
+[日本語](README_JP.md)
+
+The EBAZ4205 (XC7Z010-1CLG400) runs a USB 2.0 High Speed host in programmable logic. A standalone Cortex-A9 #0 application controls it over AXI4-Lite, reads USB mass storage into DDR and uses FatFs to list the root directory over UART.
+
+## H4 wiring
+
+Power off before wiring. The table follows the tested adapter silkscreen, with pin 1 at the top right. Board revisions differ. Check continuity against [h4.xdc](h4.xdc) and match the outer columns to the USB3300 signal names.
+
+| Left signal | FPGA / power | H4 left | H4 right | FPGA / power | Right signal |
+|---|---|---:|---:|---|---|
+| GND | GND | 2 | 1 | 3.3V | NC |
+| Unused | P18 | 4 | 3 | M17 | Unused |
+| RST | M19 | 6 | 5 | N20 | Unused |
+| DIR | L17 | 8 | 7 | M20 | NXT |
+| DATA1 | L20 | 10 | 9 | M18 | STP |
+| DATA0 | L19 | 12 | 11 | L16 | CLK |
+| DATA5 | J20 | 14 | 13 | K19 | DATA3 |
+| Unused | K18 | 16 | 15 | J19 | DATA2 |
+| DATA7 | G19 | 18 | 17 | H20 | DATA4 |
+| DATA6 | G20 | 20 | 19 | J18 | Unused |
+
+Keep wires short. Twist the 60 MHz CLK wire with ground and use two ground connections in total. Connect the second ground to a verified ground point. Leave unused FPGA pins open. Power the USB3300 board separately. Its CPEN-controlled high-side switch supplies HOST VBUS. Never connect 5 V to H4.
+
+The FPGA drives RST and STP, receives CLK, DIR and NXT, and uses bidirectional DATA. DATA and STP use 12 mA with FAST slew.
+
+## Boot from SD
+
+1. Copy [BOOT.BIN](BOOT.BIN) to the root of a FAT32 boot SD card.
+2. Plug a FAT16 or FAT32 flash drive directly into the USB3300 HOST port. Open the UART at 115200 baud, 8N1.
+3. Select SD boot and power up. Look for the device ID, `HS MSC, bulk MPS 512`, the `DIR` and `FILE` entries and `FatFs result 0`.
+
+The application supports one directly attached High Speed MSC device, Bulk-Only Transport, LUN 0 and 512-byte sectors. Access is read-only. Hubs, exFAT, UAS and hot plugging are unsupported.
+
+SD boot was confirmed on hardware. In a separate [JTAG test](jtag_results.csv), the initial run and four resets all returned 11 directories and five files on the test drive.
+
+## Rebuild
+
+Use a fresh working copy of this repository. Set up Vivado and Vitis Classic 2024.2.2 on Linux and run these commands from this directory. The build replaces the bundled artifacts.
+
+```bash
+sha256sum -c SHA256SUMS
+vivado -mode batch -source build.tcl
+xsct classic.tcl
+cp hs_classic/h4/zynq_fsbl/fsbl.elf .
+cp hs_classic/msc/Debug/msc.elf .
+bootgen -arch zynq -image boot.bif -o BOOT.BIN -w on
+```
+
+[build.tcl](build.tcl) uses the [PS preset](../../cq_pub/02_z7000_ps/files/ps_setting.tcl) to generate the Vivado project, XSA and ILA-enabled bitstream. Skip the Vivado command for an application-only build using the supplied XSA. [stage.sh](stage.sh) copies xilffs_v5_3 from the Vitis installation. The application uses XPAR_HOST_BASEADDR from the standalone BSP.
+
+For JTAG, program [ulpi.bit](ulpi.bit), run `ps7_init` and `ps7_post_config` from [ps7_init.tcl](ps7_init.tcl), then download and run [msc.elf](msc.elf) on Cortex-A9 #0. Use [ulpi.ltx](ulpi.ltx) from the same build for ILA.
+
+The [RTL](rtl/) and [application](src/) include modified UltraEmbedded code. See the [upstream revisions](UPSTREAM) and [GPLv3](LICENSE).

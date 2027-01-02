@@ -35,6 +35,7 @@ EBAZ4205_tutorial/
 │   ├── 05_Zynq7000/               # Zynq PS+PL integrated project
 │   ├── 06_hdmi_test/              # HDMI pattern generator with AXI4-Lite control
 │   ├── 07_lcd_spi/                # PS-driven ST7789 SPI LCD (raw SPI / LVGL v9)
+│   ├── 08_usb3300_test/           # USB3300 High Speed USB host
 │   ├── ebaz4205_merged.xdc        # Merged constraint file (XDC)
 │   └── ebaz4205_pin_assign.csv    # Pin assignment CSV
 ├── cq_pub/                       # CQ publication materials
@@ -112,6 +113,10 @@ PS-driven ST7789 SPI LCD (240x240 px) projects.
 - `lcd_spi_ps`: raw SPI LCD driver (color bar / fill screen demos)
 - `lcd_lvgl`: LVGL v9 GUI demo
 
+### [08_usb3300_test](tutorials/08_usb3300_test/README.md)
+
+Boot from SD and list USB flash drive contents over UART using a PL host and a standalone Cortex-A9 application.
+
 ## CQ Publication Materials
 
 This folder contains project files and archives for CQ publication articles.
@@ -159,6 +164,8 @@ The following materials are included in the `documents/` folder:
 ## License
 
 MIT License
+
+For modified code in the USB3300 project, see [08_usb3300_test/LICENSE](tutorials/08_usb3300_test/LICENSE).
 
 Copyright (c) 2025 tomorrow56 A.K.A. ThousanDIY
 
