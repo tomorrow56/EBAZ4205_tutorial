@@ -1,4 +1,6 @@
-proc attach_ila {{variant .}} {
+set usb3300_probes [file normalize [file join [file dirname [info script]] .. prebuilt]]
+proc attach_ila {{variant ""}} {
+ if {$variant eq ""} {set variant $::usb3300_probes}
  global tgt dev ila probe
  current_hw_target $tgt
  open_hw_target

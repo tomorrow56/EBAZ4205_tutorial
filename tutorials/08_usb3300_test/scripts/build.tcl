@@ -1,9 +1,11 @@
-set root [file normalize [file dirname [info script]]]
-cd $root
+set root [file normalize [file join [file dirname [info script]] ..]]
+set out [file join $root build]
+file mkdir $out
+cd $out
 set project_name hsio
-set project_path [file join $root vivado $project_name]
+set project_path [file join $out vivado $project_name]
 set preset_script [file normalize [file join $root .. .. cq_pub 02_z7000_ps files ps_setting.tcl]]
-set evidence_dir [file join $root evidence]
+set evidence_dir [file join $out evidence]
 file mkdir $evidence_dir
 
 create_project -force $project_name $project_path -part xc7z010clg400-1
@@ -53,16 +55,16 @@ generate_target all $bd_file
 make_wrapper -files $bd_file -top
 add_files -norecurse [file join $project_path ${project_name}.gen sources_1 bd system hdl system_wrapper.v]
 set_property top system_wrapper [current_fileset]
-add_files -fileset constrs_1 -norecurse [file join $root h4.xdc]
-add_files -fileset constrs_1 -norecurse [file join $root turnaround.xdc]
+add_files -fileset constrs_1 -norecurse [file join $root constraints h4.xdc]
+add_files -fileset constrs_1 -norecurse [file join $root constraints turnaround.xdc]
 update_compile_order -fileset sources_1
 
-write_bd_tcl -force [file join $root system_bd.tcl]
+write_bd_tcl -force [file join $out system_bd.tcl]
 file mkdir xsa
-write_hw_platform -fixed -force -file $root/xsa/hsio_ps.xsa
+write_hw_platform -fixed -force -file $out/xsa/hsio_ps.xsa
 launch_runs synth_1 -jobs 4
 wait_on_run synth_1
 open_run synth_1
 puts "MARKED [get_nets -hier -filter {MARK_DEBUG == 1}]"
 puts "CLOCK [get_nets -hier -filter {NAME =~ *ulpi_clk*BUFG*}]"
-source insert.tcl
+source [file join $root scripts insert.tcl]
