@@ -6,11 +6,13 @@ The EBAZ4205 (XC7Z010-1CLG400) runs a USB 2.0 High Speed host in programmable lo
 
 ## H4 wiring
 
+We tested this design with the [USB3300 board sold on AliExpress (item 32669811873)](https://ja.aliexpress.com/item/32669811873.html).
+
 Power off before wiring. The table follows the tested adapter silkscreen, with pin 1 at the top right. Board revisions differ. Check continuity against [h4.xdc](h4.xdc) and match the outer columns to the USB3300 signal names.
 
 | Left signal | FPGA / power | H4 left | H4 right | FPGA / power | Right signal |
 |---|---|---:|---:|---|---|
-| GND | GND | 2 | 1 | 3.3V | NC |
+| GND | GND | 2 | 1 | 3.3V | 3.3V |
 | Unused | P18 | 4 | 3 | M17 | Unused |
 | RST | M19 | 6 | 5 | N20 | Unused |
 | DIR | L17 | 8 | 7 | M20 | NXT |
@@ -21,7 +23,7 @@ Power off before wiring. The table follows the tested adapter silkscreen, with p
 | DATA7 | G19 | 18 | 17 | H20 | DATA4 |
 | DATA6 | G20 | 20 | 19 | J18 | Unused |
 
-Keep wires short. Twist the 60 MHz CLK wire with ground and use two ground connections in total. Connect the second ground to a verified ground point. Leave unused FPGA pins open. Power the USB3300 board separately. Its CPEN-controlled high-side switch supplies HOST VBUS. Never connect 5 V to H4.
+Keep wires short. Twist the 60 MHz CLK wire with ground and use two ground connections in total. Connect the second ground to a verified ground point. Leave unused FPGA pins open. Connect H4 pin 1 (3.3 V) to the 3.3 V pin on the USB3300 board. The USB3300 board supplies VBUS to the HOST port from its 5 V input through a CPEN-controlled high-side switch. H4 does not provide 5 V, so connect an external 5 V supply to the USB3300 board.
 
 The FPGA drives RST and STP, receives CLK, DIR and NXT, and uses bidirectional DATA. DATA and STP use 12 mA with FAST slew.
 
