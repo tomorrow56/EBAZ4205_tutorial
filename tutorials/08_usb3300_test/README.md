@@ -35,6 +35,37 @@ The application supports one directly attached High Speed MSC device, Bulk-Only 
 
 SD boot was confirmed on hardware. In a separate [JTAG test](jtag_results.csv), the initial run and four resets all returned 11 directories and five files on the test drive.
 
+## Open the IDE projects (2024.2.2)
+
+Set up Vivado and Vitis Classic on Linux. Run the following one-time setup commands from this directory. If the projects already exist, open them directly.
+
+### Vivado
+
+Extract the [Vivado project](vivado_usb3300.xpr.zip) and open `hsio/hsio.xpr` in Vivado.
+
+```bash
+unzip vivado_usb3300.xpr.zip -d local_projects
+vivado local_projects/hsio/hsio.xpr
+```
+
+The top is `system_wrapper`. Open `system.bd` from Sources to inspect the PS, AXI and USB host. This pre-synthesis archive includes RTL and XDC. Use the rebuild procedure below for ILA insertion after synthesis.
+
+### Vitis Classic
+
+Keep the [Classic project archive](vitis_usb3300.ide.zip) beside [import_classic.tcl](import_classic.tcl). The script uses `unzip`, registers the bundled XSA and builds the local workspace from the archived application sources. Choose a new path without spaces.
+
+```bash
+xsct import_classic.tcl local_projects/usb3300_ws
+```
+
+Launch `vitis -classic` and select **local_projects/usb3300_ws** as the workspace. Retain the adjacent `usb3300_ws_import` directory for the hardware handoff. Repeat the import on a new computer.
+
+- `h4` is the standalone platform for Cortex-A9 #0.
+- `msc_system` is the system project.
+- `msc` is the application. Edit `msc/src/main.c` and build to produce `msc/Debug/msc.elf`.
+
+Both IDEs use local copies. To retain edits for the rebuild below, also update the corresponding repository RTL, constraints and application sources.
+
 ## Rebuild
 
 Use a fresh working copy of this repository. Set up Vivado and Vitis Classic 2024.2.2 on Linux and run these commands from this directory. The build replaces the bundled artifacts.

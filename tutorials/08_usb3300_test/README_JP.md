@@ -35,6 +35,37 @@ EBAZ4205（XC7Z010-1CLG400）のPLにUSB 2.0 High Speedホストを実装し、H
 
 SD起動は実機で確認済みです。別途、[JTAG試験](jtag_results.csv) では初回とリセット後4回のすべてで11ディレクトリと5ファイルを取得しました。件数は試験用USBメモリの内容です。
 
+## IDEで開く（2024.2.2）
+
+LinuxでVivadoとVitis Classicの環境を設定し、このREADMEのあるディレクトリから実行します。以下の展開とインポートは初回のみです。作成済みのプロジェクトはそのまま開けます。
+
+### Vivado
+
+[プロジェクトZIP](vivado_usb3300.xpr.zip) を展開し、Vivadoで `hsio/hsio.xpr` を選びます。
+
+```bash
+unzip vivado_usb3300.xpr.zip -d local_projects
+vivado local_projects/hsio/hsio.xpr
+```
+
+トップは `system_wrapper` です。Sourcesから `system.bd` を開くとPS、AXI、USBホストを確認できます。ZIPは合成前の設計で、RTLとXDCを含みます。ILAは合成後に追加するため、ILA付きの再生成には下記の `build.tcl` を使用します。
+
+### Vitis Classic
+
+[ClassicプロジェクトZIP](vitis_usb3300.ide.zip) と [import_classic.tcl](import_classic.tcl) を同じ場所に置きます。初回は次のコマンドで同梱XSAとソースからこのPC用のワークスペースを作ります。空白を含まない未作成のパスを指定してください。展開には `unzip` が必要です。
+
+```bash
+xsct import_classic.tcl local_projects/usb3300_ws
+```
+
+`vitis -classic` で起動し、ワークスペースに **local_projects/usb3300_ws** を選びます。隣の `usb3300_ws_import` は展開元なので保持してください。別のPCでは再度インポートします。
+
+- `h4` はCortex-A9 #0用のStandaloneプラットフォームです。
+- `msc_system` はシステムプロジェクトです。
+- `msc` はアプリです。`msc/src/main.c` を編集してビルドすると `msc/Debug/msc.elf` が生成されます。
+
+両IDEとも展開先のソースを使用します。編集結果を下記の再生成にも使う場合は、変更をリポジトリ側のRTL、制約、アプリソースにも反映してください。
+
 ## 再生成
 
 Linux上のVivado / Vitis Classic 2024.2.2を使用しました。リポジトリの作業用コピーで両ツールの環境を設定し、このディレクトリから実行します。生成物は同名ファイルを上書きします。初回は空のVivado・Vitis作業領域を使用してください。
