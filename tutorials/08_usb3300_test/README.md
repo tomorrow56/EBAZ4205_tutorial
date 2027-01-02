@@ -88,3 +88,8 @@ For JTAG, program [ulpi.bit](ulpi.bit), run `ps7_init` and `ps7_post_config` fro
 ## License
 
 The [repository MIT license](../../LICENSE) covers original documentation and build scripts. Seven UltraEmbedded RTL files and three C source or header files, including their modifications, are GPL-covered. See the [file-by-file license scope](LICENSING.md) and [GPLv3 text](LICENSE) for the integrated host design and application.
+
+This project uses code from two UltraEmbedded repositories. [UPSTREAM](UPSTREAM) lists the exact revisions used.
+
+- [core_usb_host](https://github.com/ultraembedded/core_usb_host) — USB host controller RTL and C driver
+- [core_ulpi_wrapper](https://github.com/ultraembedded/core_ulpi_wrapper) — ULPI interface between the host controller and the USB3300 PHY
