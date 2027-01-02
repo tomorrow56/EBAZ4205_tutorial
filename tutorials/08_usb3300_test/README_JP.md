@@ -88,3 +88,8 @@ JTAGでは [ulpi.bit](ulpi.bit) を書き込み、[ps7_init.tcl](ps7_init.tcl) �
 ## ライセンス
 
 独自の説明文やビルドスクリプトには[リポジトリのMITライセンス](../../LICENSE)が適用されます。UltraEmbedded由来のRTL 7本とC側3本、およびその改変部分はGPL対象です。統合したホスト設計とアプリの配布条件は[ファイル別の一覧](LICENSING.md)と[GPLv3本文](LICENSE)を参照してください。
+
+このプロジェクトでは、UltraEmbeddedの以下の2つのリポジトリからコードを使用しています。使用した各リポジトリのコミットIDは [UPSTREAM](UPSTREAM) に記載しています。
+
+- [core_usb_host](https://github.com/ultraembedded/core_usb_host) — USBホストコントローラのRTLとCドライバ
+- [core_ulpi_wrapper](https://github.com/ultraembedded/core_ulpi_wrapper) — USBホストコントローラとUSB3300 PHYを接続するULPIインターフェース
